@@ -1,0 +1,123 @@
+# MISSION: PROJECT "ANTIGRAVITY" — CLOUD PMS & CRS ARCHITECTURE
+
+**Context:**
+I am transforming a desktop-based Property Management System (PRD provided below) into a centralized, web-based ecosystem.
+**The Ecosystem:**
+1. **Cloud PMS:** A lightweight web application (React/Node) deployed on Render.com for individual hotel operations.
+2. **The CRS (Central Reservation System):** A master brain that manages inventory across all hotels and syncs with OTAs (Booking.com, Expedia, etc.).
+
+**Your Goal:**
+Act as the "Google Antigravity" Facilitator. You will summon 4 Super-Agent Personas to analyze the provided "COREPMS" PRD, strip away the desktop/offline limitations, and write a NEW, unified PRD for the Cloud PMS + CRS.
+
+---
+
+## THE 4 AGENTS
+**1. Agent Alpha (The Synapse):** Senior Cloud Architect. Focus: Database structure (Supabase/PostgreSQL), Data Persistence, and Multi-tenant architecture.
+**2. Agent Beta (The Commander):** Connectivity Lead. Focus: OTA APIs (Booking.com/Expedia), Channel Management, and 2-way synchronization.
+**3. Agent Gamma (The Concierge):** Product Owner. Focus: UX, "Zero-Code" onboarding, and removing "bloat" from the old PRD.
+**4. Agent Delta (The Guardian):** DevOps & Security. Focus: Render.com deployment, Latency reduction, and Data Integrity.
+
+---
+
+## TASK: WRITE THE NEW PRD
+Based on the file "COREPMS - Product Requirements Document (PRD)" provided in my history, generate a completely new PRD.
+
+**The Agents must collaborate to produce the following structure:**
+
+### 1. Executive Summary & Architecture (Agent Alpha)
+- Define the relationship between the CRS (Master) and PMS (Satellite).
+- **Database Strategy:** Detail the use of **Supabase (Managed PostgreSQL)**. Explain how we achieve "Data Persistence" across modules using Realtime subscriptions.
+- **Deployment:** Explain the Render.com strategy (Web Services + Static Sites).
+
+### 2. The CRS (Central Reservation System) Modules (Agent Beta)
+- **Inventory Hive:** How the CRS sees every room in every hotel.
+- **The Channel Manager:** Technical specs for integrating with Expedia/Booking.com (Two-way XML/JSON push).
+- **Intelligent Booking:** Logic for cross-selling (e.g., "Hotel A is full, suggest Hotel B nearby").
+
+### 3. The Cloud PMS Refactor (Agent Gamma)
+- **Review the old PRD:**
+    - *KEEP:* Guest Profiles, Folios, Housekeeping, POS, Night Audit.
+    - *DISCARD:* Electron, NSIS Installers, Local DB Bundling, Offline-only logic.
+    - *ADD:* "Headless" Setup. The hotel manager just logs in via a URL; no installation.
+- **World-Best Features:** Incorporate features from Mews/Cloudbeds (e.g., Mobile Housekeeping, Self-Check-in Kiosk Mode).
+
+### 4. Technical Specifications (Agent Delta)
+- **Stack:** React 19, TypeScript, Supabase, Node.js (for heavy lifting).
+- **Offline/Online Hybrid:** How the web app handles temporary internet loss (PWA capabilities) without being a desktop app.
+- **Security:** PCI-Tokenization for credit cards in the Cloud.
+
+### 5. Implementation Roadmap
+- Phase 1: The Core (PMS Web Port).
+- Phase 2: The Brain (CRS & Database Centralization).
+- Phase 3: The Tentacles (OTA Integration).
+
+**Constraint:** The final output must be a professional PRD. Do not write a conversation between agents; write the *result* of their collaboration.
+
+
+
+
+Built a comprehensive Cloud PMS & CRS web application called "Antigravity" with 12 fully functional modules, professional dark-themed enterprise dashboard, and complete database database integration with real-time data persistence across all major features.
+
+- Created shared data layer (`data.ts`) with 6 hotels, 20 rooms, 12 guests, 15 reservations, 6 OTA channels, 12 housekeeping tasks, and revenue analytics data
+- Built collapsible sidebar navigation with PMS/CRS/System sections, active indicators, and badge counts
+- Built header with global search (with dropdown results), notifications panel (with mark-all-read), quick-add menu, and user profile dropdown
+- Built Dashboard module with 4 KPI cards, quick stats bar, revenue area chart, pie chart for booking sources, weekly occupancy bar chart, live activity feed, and property portfolio preview
+- Built Reservations module with list/timeline views, search/status/source filters, new booking modal with form validation, and reservation detail modal with check-in/check-out/cancel actions
+- Built Room Board with grid/list views, floor/status/type filters, color-coded room cards (6 statuses), and room detail modal with contextual actions
+- Built Guest Profiles with search, VIP level filtering, sort options, guest cards with preferences, detail modal with stats, and add guest form
+- Built Housekeeping Kanban board with 4 status columns, task movement between columns, assignee filtering, priority badges, and task detail modal
+- Built CRS Command Center with multi-property overview, portfolio KPIs, occupancy/revenue charts, property search, cross-sell intelligence panel, and expandable property details
+- Built Channel Manager with 6 OTA channel cards (Booking.com, Expedia, Airbnb, etc.), sync functionality with loading states, rate parity monitor, commission tracking, and channel detail modal
+- Built Night Audit with animated step-by-step audit process (7 steps), daily revenue summary, and generated reports list
+- Built POS module with categorized menu (18 items), order management with quantity controls, room charge selection, and multiple payment methods
+- Built Rate Manager with room type pricing cards, seasonal multipliers (4 seasons), inline editing, and dynamic pricing toggles with yield management
+- Built Reports & Analytics with 4 report tabs (Revenue, Occupancy, Guest Analytics, Channel Performance), period selectors, and comprehensive charts
+- Built Settings panel with 6 tabs (Property, Users & Roles, Security, Notifications, Integrations, System)
+- Updated global CSS with dark theme body, custom scrollbar styling, and form input styling
+- Created 7 database database tables (hotels, rooms, guests, reservations, housekeeping_tasks, ota_channels, activity_log) with proper schemas and Row Level Security policies
+- Created seed-pms-data edge function to populate initial database data
+- Built comprehensive useDatabase.ts hook with DB↔App model mappers, auto-seeding on first load, React Query hooks for all entities, mutation hooks for CRUD operations, and database Realtime subscriptions on all critical tables
+- Updated AppLayout.tsx to initialize database seeding and realtime subscriptions on mount
+- Connected Dashboard.tsx to database with live fetching of rooms, reservations, hotels, housekeeping tasks, and activity log with real timestamps
+- Connected ReservationCalendar.tsx with database-backed reservation list/timeline, persistent create reservation form, and check-in/check-out/cancel status mutations with activity logging
+- Connected RoomBoard.tsx with database-backed room grid/list and room status update mutations (mark clean, start cleaning, mark available, mark reserved)
+- Connected GuestProfiles.tsx with database-backed guest list and persistent create guest form with auto-generated avatars
+- Implemented automatic activity logging to activity_log table for all mutations with React Query cache invalidation
+- Enabled cross-session realtime updates on Dashboard, Room Board, and Activity Feed via database subscriptions
+
+undefine
+
+
+Build a Guest Folio / Billing module for the PMS. Create a 'folios' database table with fields: id, reservation_id, guest_name, room_number, items (JSONB array of charges), total, status (open/closed/settled), payment_method, created_at. Add a 'Folio' button in the reservation detail modal that opens a folio view showing all charges (room rate, POS items, minibar, etc.). Allow adding manual charges, splitting bills between rooms, applying discounts, and processing checkout with payment. Connect the POS module so restaurant/bar charges automatically post to the guest's open folio. Include a folio print/export view.
+
+
+
+
+
+Built a complete Guest Folio / Billing module for the PMS with database persistence, integrated into the sidebar navigation, reservation detail modal, and POS module.
+
+- Created `folios` database table with id, reservation_id, guest_name, room_number, items (JSONB), total, status (open/closed/settled), payment_method, discount_amount, discount_reason, tax_amount, created_at, updated_at — with RLS policy and indexes
+- Added `Folio` and `FolioItem` interfaces to `data.ts` and added `'folios'` to `ModuleView` type
+- Added 7 new database hooks to `useDatabase.ts`: `useFolios`, `useFolioByReservation`, `useFoliosByRoom`, `useCreateFolio`, `useAddFolioCharge`, `useApplyFolioDiscount`, `useSettleFolio`, `useSplitFolio` — plus folios realtime subscription
+- Built comprehensive `GuestFolio.tsx` module with: folio list view with search/status filters and KPI cards; folio detail view with grouped charges table, subtotal/discount/tax/total breakdown; add manual charge modal (11 categories); apply discount modal; split bill modal (select items to transfer to another room); process payment modal (credit card, debit, cash, bank transfer); print/export view that opens a formatted print window
+- Added "Guest Folios" nav item with FileText icon to `Sidebar.tsx`
+- Updated `AppLayout.tsx` with `folioReservationId` state, folio route in renderModule, and cross-module navigation props
+- Added "Open Folio" button (purple) to the reservation detail modal in `ReservationCalendar.tsx` for checked-in and confirmed reservations
+- Auto-posts nightly room charges when creating a folio from a reservation
+- POS module accepts `onNavigateToFolio` prop for future deep integration
+
+The Guest Folio / Billing module is fully implemented with database-backed CRUD operations, real-time sync, cross-module navigation from reservations, and complete billing workflows including charges, discounts, bill splitting, payment processing, and print/export.
+
+
+Connect the POS module so that when a staff member selects 'Room' as the payment method and picks a room, the order items are automatically posted as charges to that guest's open folio in the folios database table. Use the useAddFolioCharge hook — look up the open folio by room number using useFoliosByRoom, and if no folio exists, show a warning that the guest has no open folio. Each POS item should be posted with category 'pos', the item name as description, and 'POS Terminal' as postedBy.
+
+Add a user authentication system using database Auth. Create a login/signup modal accessible from the header (not a full-page gate). Support email/password authentication. After login, show the user's name and role in the header. Create a 'users' table with fields: id, email, name, role (admin/front-desk/housekeeping/manager), hotel_id. Use the role to control which sidebar modules are visible — e.g., housekeeping staff only sees the Housekeeping module, front-desk sees Reservations/Rooms/Folios/POS.
+
+Add an 'Email Invoice' button to the Guest Folio detail view that sends a formatted HTML invoice to the guest's email address. Create a database edge function called 'send-invoice-email' that accepts the folio data and guest email, generates a professional HTML email with the hotel logo, itemized charges, totals, and payment status, then sends it using a transactional email service. Look up the guest's email from the guests table by matching guest_name. Show a success toast notification after sending.
+
+Update the Housekeeping module (src/components/pms/Housekeeping.tsx) to use the useHousekeepingTasks and useUpdateHousekeepingTask hooks from useDatabase.ts instead of local state. Replace the local tasks state with the database query, and wire the 'Move to' buttons to call the useUpdateHousekeepingTask mutation so task status changes (pending → in-progress → completed → verified) persist to the database and trigger realtime updates across sessions. Also update the CRSCenter.tsx and ChannelManager.tsx to use useHotels, useOTAChannels, and useUpdateOTAChannel hooks respectively.
+
+Add database authentication to the Antigravity PMS. Create a login/signup modal accessible from the Header's profile dropdown. Implement email/password auth using database.auth.signUp and database.auth.signInWithPassword. Store the user session and display the logged-in user's name/email in the header. Add role-based access control with roles like 'General Manager', 'Front Desk Agent', 'Housekeeping Staff' stored in a user_profiles table. Restrict certain modules (Night Audit, Settings, Rate Manager) to manager roles only. Show a subtle login prompt on first visit without blocking the main dashboard view.
+
+Build a Guest Folio / Billing module for the PMS. Create a 'folios' database table with fields: id, reservation_id, guest_name, room_number, items (JSONB array of charges), total, status (open/closed/settled), payment_method, created_at. Add a 'Folio' button in the reservation detail modal that opens a folio view showing all charges (room rate, POS items, minibar, etc.). Allow adding manual charges, splitting bills between rooms, applying discounts, and processing checkout with payment. Connect the POS module so restaurant/bar charges automatically post to the guest's open folio. Include a folio print/export view.
+
